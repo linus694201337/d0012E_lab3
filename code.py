@@ -17,7 +17,35 @@ def insert(node, root):
 
     return root
 
-def is_balanced():
+
+def size(root):
+    if root is None:
+        return 0
+    else:
+        return 1 + size(root.left) + size(root.right)
+
+def is_balanced(root):
+    if root is None:
+        return True
+
+    left_size = size(root.left)
+    right_size = size(root.right)
+    total_size = size(root)
+
+    #res_left = left_size / total_size
+    #res_right = right_size / total_size
+
+    #if 0.5 <= res_right <= 1:
+    #    return False
+
+    #if 0.5 <= res_left <= 1:
+    #    return False
+
+    #return True
+    
+
+def make_balanced():
+
     
 
 # insert algorithm
