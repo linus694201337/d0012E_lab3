@@ -24,7 +24,7 @@ def size(root):
     else:
         return 1 + size(root.left) + size(root.right)
 
-def is_balanced(root):
+def is_balanced(root, c):
     if root is None:
         return True
 
@@ -32,21 +32,28 @@ def is_balanced(root):
     right_size = size(root.right)
     total_size = size(root)
 
-    #res_left = left_size / total_size
-    #res_right = right_size / total_size
+    res_left = left_size / total_size
+    res_right = right_size / total_size
 
-    #if 0.5 <= res_right <= 1:
-    #    return False
+    if res_left > c:
+        return False
 
-    #if 0.5 <= res_left <= 1:
-    #    return False
+    if res_right > c:
+        return False
 
-    #return True
-    
+    return is_balanced(root.left, c) and is_balanced(root.right, c)
+#Recursive return so we go through the whole three and all nodes
 
 def make_balanced():
+    return True
 
-    
+
+#Recursive function to load values into a list
+def load_values(root, values):
+    if root:
+        load_values(root.left)
+        values.append(root.data)
+        load_values(root.right)
 
 # insert algorithm
 # check size of subtrees and trees (1/2<c<1) 
