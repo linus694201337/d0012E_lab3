@@ -104,14 +104,69 @@ def main(values, c):
 
 
 def test():
+    # Test with random values, increasing size and different c
     i = 10
-    while i <= 10000:
+    c = 0.9
+    while i <= 5120:
         lst = rnd.sample(range(1, i+1), i)
         start = time.perf_counter()
-        main(lst, 0.9)
+        main(lst, c)
         end = time.perf_counter()
-        print(f"Time {i}: {end-start:.6f} s")
+        print(f"Time {i}, {c}: {end-start:.6f} s")
         i *= 2
 
+    i = 10
+    c = 0.75
+    while i <= 5120:
+        lst = rnd.sample(range(1, i+1), i)
+        start = time.perf_counter()
+        main(lst, c)
+        end = time.perf_counter()
+        print(f"Time {i}, {c}: {end-start:.6f} s")
+        i *= 2
+
+    i = 10
+    c = 0.6
+    while i <= 5120:
+        lst = rnd.sample(range(1, i+1), i)
+        start = time.perf_counter()
+        main(lst, c)            
+        end = time.perf_counter()
+        print(f"Time {i}, {c}: {end-start:.6f} s")
+        i *= 2
+
+    #Test with sorted values, increasing size and different c
+    i = 10
+    c = 0.9
+    while i <= 5120:
+        lst = rnd.sample(range(1, i+1), i)
+        lst.sort()
+        start = time.perf_counter()
+        main(lst, c)
+        end = time.perf_counter()
+        print(f"Time {i}, {c}: {end-start:.6f} s")
+        i *= 2
+
+    i = 10
+    c = 0.75
+    while i <= 5120:
+        lst = rnd.sample(range(1, i+1), i)
+        lst.sort()
+        start = time.perf_counter()
+        main(lst, c)
+        end = time.perf_counter()
+        print(f"Time {i}, {c}: {end-start:.6f} s")
+        i *= 2
+
+    i = 10
+    c = 0.6
+    while i <= 5120:
+        lst = rnd.sample(range(1, i+1), i)
+        lst.sort()
+        start = time.perf_counter()
+        main(lst, c)
+        end = time.perf_counter()
+        print(f"Time {i}, {c}: {end-start:.6f} s")
+        i *= 2
 
 test()
