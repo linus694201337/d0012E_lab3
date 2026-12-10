@@ -101,14 +101,30 @@ def main(values, c):
         root = insert(node, root)
         root = is_balanced(root, c)
     # print_tree(root)
+    return root
+
+def main_bst(values):
+    root = None
+    for _ in values:
+        # inp = input("Insert Node:")
+        # if inp == "q":
+        #     break
+
+        node = Node(int(_))
+        root = insert(node, root)
+    # print_tree(root)
+    return root
+    
 
 
 def test():
-    # Test with random values, increasing size and different c
+    values = rnd.sample(range(1, 2561), 2560)
+    
+    print("Test with random values, increasing size and different c \n", "=" * 20)
     i = 10
     c = 0.9
-    while i <= 5120:
-        lst = rnd.sample(range(1, i+1), i)
+    while i <= 2560:
+        lst = values[:i]
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
@@ -117,8 +133,8 @@ def test():
 
     i = 10
     c = 0.75
-    while i <= 5120:
-        lst = rnd.sample(range(1, i+1), i)
+    while i <= 2560:
+        lst = values[:i]
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
@@ -127,20 +143,19 @@ def test():
 
     i = 10
     c = 0.6
-    while i <= 5120:
-        lst = rnd.sample(range(1, i+1), i)
+    while i <= 2560:
+        lst = values[:i]
         start = time.perf_counter()
         main(lst, c)            
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
         i *= 2
 
-    #Test with sorted values, increasing size and different c
+    print("Test with sorted values, increasing size and different c \n", "=" * 20)
     i = 10
     c = 0.9
-    while i <= 5120:
-        lst = rnd.sample(range(1, i+1), i)
-        lst.sort()
+    while i <= 2560:
+        lst = sorted(values[:i])
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
@@ -149,9 +164,8 @@ def test():
 
     i = 10
     c = 0.75
-    while i <= 5120:
-        lst = rnd.sample(range(1, i+1), i)
-        lst.sort()
+    while i <= 2560:
+        lst = sorted(values[:i])
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
@@ -160,13 +174,142 @@ def test():
 
     i = 10
     c = 0.6
-    while i <= 5120:
-        lst = rnd.sample(range(1, i+1), i)
-        lst.sort()
+    while i <= 2560:
+        lst = sorted(values[:i])
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
         i *= 2
 
+    print("Test with half-sorted values, increasing size and different c \n", "=" * 20)
+    i = 10
+    c = 0.9
+    while i <= 2560:
+        lst = values[:i]
+        mid = len(lst)//2
+        left_lst = lst[:mid]
+        right_lst = lst[mid:]
+        left_lst.sort()
+        lst = left_lst + right_lst
+        start = time.perf_counter()
+        main(lst, c)
+        end = time.perf_counter()
+        print(f"Time {i}, {c}: {end-start:.6f} s")
+        i *= 2
+
+    i = 10
+    c = 0.75
+    while i <= 2560:
+        lst = values[:i]
+        mid = len(lst)//2
+        left_lst = lst[:mid]
+        right_lst = lst[mid:]
+        left_lst.sort()
+        lst = left_lst + right_lst
+        start = time.perf_counter()
+        main(lst, c)
+        end = time.perf_counter()
+        print(f"Time {i}, {c}: {end-start:.6f} s")
+        i *= 2
+
+    i = 10
+    c = 0.6
+    while i <= 2560:
+        lst = values[:i]
+        mid = len(lst)//2
+        left_lst = lst[:mid]
+        right_lst = lst[mid:]
+        left_lst.sort()
+        lst = left_lst + right_lst
+        start = time.perf_counter()
+        main(lst, c)
+        end = time.perf_counter()
+        print(f"Time {i}, {c}: {end-start:.6f} s")
+        i *= 2
+
+    print("Test with reversed-sorted values, increasing size and different c \n", "=" * 20)
+    i = 10
+    c = 0.9
+    while i <= 2560:
+        lst = values[:i]
+        lst.sort(reverse=True)
+        start = time.perf_counter()
+        main(lst, c)
+        end = time.perf_counter()
+        print(f"Time {i}, {c}: {end-start:.6f} s")
+        i *= 2
+
+    i = 10
+    c = 0.75
+    while i <= 2560:
+        lst = values[:i]
+        lst.sort(reverse=True)
+        start = time.perf_counter()
+        main(lst, c)
+        end = time.perf_counter()
+        print(f"Time {i}, {c}: {end-start:.6f} s")
+        i *= 2
+
+    i = 10
+    c = 0.6
+    while i <= 2560:
+        lst = values[:i]
+        lst.sort(reverse=True)
+        start = time.perf_counter()
+        main(lst, c)
+        end = time.perf_counter()
+        print(f"Time {i}, {c}: {end-start:.6f} s")
+        i *= 2
+
+def test_bst():
+    values = rnd.sample(range(1, 901), 900)
+    
+    print("Test with random values, increasing size \n", "=" * 20)
+    i = 100
+    while i <= 900:
+        lst = values[:i]
+        start = time.perf_counter()
+        main_bst(lst)
+        end = time.perf_counter()
+        print(f"Time {i}: {end-start:.6f} s")
+        i += 100
+
+    print("Test with sorted values, increasing size \n", "=" * 20)
+    i = 100
+    while i <= 900:
+        lst = sorted(values[:i])
+        start = time.perf_counter()
+        main_bst(lst)
+        end = time.perf_counter()
+        print(f"Time {i}: {end-start:.6f} s")
+        i += 100
+
+    print("Test with half-sorted values, increasing size \n", "=" * 20)
+    i = 100
+    while i <= 900:
+        lst = values[:i]
+        mid = len(lst)//2
+        left_lst = lst[:mid]
+        right_lst = lst[mid:]
+        left_lst.sort()
+        lst = left_lst + right_lst
+        start = time.perf_counter()
+        main_bst(lst)
+        end = time.perf_counter()
+        print(f"Time {i}: {end-start:.6f} s")
+        i += 100
+
+    print("Test with reversed-sorted values, increasing size \n", "=" * 20)
+    i = 100
+    while i <= 900:
+        lst = values[:i]
+        lst.sort(reverse=True)
+        start = time.perf_counter()
+        main_bst(lst)
+        end = time.perf_counter()
+        print(f"Time {i}: {end-start:.6f} s")
+        i += 100
+
+test_bst()
 test()
