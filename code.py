@@ -1,3 +1,6 @@
+import time
+import random as rnd
+
 class Node:
     def __init__(self, data):
        self.data = data
@@ -26,41 +29,58 @@ def size(root):
 
 def is_balanced(root, c):
     if root is None:
-        return True
+        return None
+
+    root.left = is_balanced(root.left, c)
+    root.right = is_balanced(root.right, c)
 
     left_size = size(root.left)
     right_size = size(root.right)
-    total_size = size(root)
+    total_size = left_size + right_size + 1
 
     res_left = left_size / total_size
     res_right = right_size / total_size
 
-    if res_left > c:
-        make_balanced(root)
+    if res_left > c or res_right > c:
+        return make_balanced(root)
 
-    if res_right > c:
-        make_balanced(root)
-
-    return is_balanced(root.left, c) and is_balanced(root.right, c)
+    return root
 #Recursive return so we go through the whole tree and all nodes
 
-def make_balanced(root, values):
-    values = load_values(root)
-    return True
+def make_balanced(root):
+    values = load_values(root, [])
+    return build_balanced(values, 0, len(values))
+
+def build_balanced(values, start, end):
+    if start == end:
+        return
+
+    middle = (start + end) // 2
+    node = Node(values[middle])
+    node.left = build_balanced(values, start, middle)
+    node.right = build_balanced(values, middle + 1, end)
+    return node
+
+    
 
 
 #Recursive function to load values into a list
 def load_values(root, values):
-    if root:
-        load_values(root.left)
+    if root is None:
+        return values
+
+    else:
+        load_values(root.left, values)
         values.append(root.data)
-        load_values(root.right)
+        load_values(root.right, values)
+        return values
+    
 
 # insert algorithm
 # check size of subtrees and trees (1/2<c<1) 
 # reconstruct if unbalanced
 # happy happy happy (hopefully)
-root = None
+
 
 # Test to check if tree is working (taken from chat)
 def print_tree(root, level=0):
@@ -70,14 +90,28 @@ def print_tree(root, level=0):
         print_tree(root.left, level + 1)
 
 
-while True:
-    inp = input("Insert Node:")
-    if inp == "q":
-        break
+def main(values, c):
+    root = None
+    for _ in values:
+        # inp = input("Insert Node:")
+        # if inp == "q":
+        #     break
 
-    node = Node(int(inp))
-    root = insert(node, root)
-    if not is_balanced(root, 0.5):
-        print("Rebalance")
-    print_tree(root)
+        node = Node(int(_))
+        root = insert(node, root)
+        root = is_balanced(root, c)
+    # print_tree(root)
 
+
+def test():
+    i = 10
+    while i <= 10000:
+        lst = rnd.sample(range(1, i+1), i)
+        start = time.perf_counter()
+        main(lst, 0.9)
+        end = time.perf_counter()
+        print(f"Time {i}: {end-start:.6f} s")
+        i *= 2
+
+
+test()
