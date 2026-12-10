@@ -36,15 +36,16 @@ def is_balanced(root, c):
     res_right = right_size / total_size
 
     if res_left > c:
-        return False
+        make_balanced(root)
 
     if res_right > c:
-        return False
+        make_balanced(root)
 
     return is_balanced(root.left, c) and is_balanced(root.right, c)
-#Recursive return so we go through the whole three and all nodes
+#Recursive return so we go through the whole tree and all nodes
 
-def make_balanced():
+def make_balanced(root, values):
+    values = load_values(root)
     return True
 
 
@@ -76,6 +77,7 @@ while True:
 
     node = Node(int(inp))
     root = insert(node, root)
-    is_balanced()
+    if not is_balanced(root, 0.5):
+        print("Rebalance")
     print_tree(root)
 
