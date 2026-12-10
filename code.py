@@ -48,7 +48,7 @@ def make_balanced():
     return True
 
 
-#Recursive function to load values into a list
+#Recursive function to load values into a list bajs
 def load_values(root, values):
     if root:
         load_values(root.left)
