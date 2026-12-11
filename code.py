@@ -58,7 +58,7 @@ def is_balanced(root, c):
 
     if res_left > c or res_right > c:
         return make_balanced(root)
-
+    
     return root
 #Recursive return so we go through the whole tree and all nodes
 
@@ -143,7 +143,7 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
     i = 100
     c = 0.75
@@ -153,7 +153,7 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
 
     i = 100
@@ -164,7 +164,7 @@ def test():
         main(lst, c)            
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
     print("Test with sorted values, increasing size and different c \n", "=" * 20)
     i = 100
@@ -175,7 +175,7 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
     i = 100
     c = 0.75
@@ -185,7 +185,7 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
     i = 100
     c = 0.6
@@ -195,7 +195,7 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
     print("Test with half-sorted values, increasing size and different c \n", "=" * 20)
     i = 100
@@ -211,7 +211,7 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
     i = 100
     c = 0.75
@@ -226,7 +226,7 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
     i = 100
     c = 0.6
@@ -241,7 +241,7 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
     print("Test with reversed-sorted values, increasing size and different c \n", "=" * 20)
     i = 100
@@ -253,7 +253,7 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
     i = 100
     c = 0.75
@@ -264,7 +264,7 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
     i = 100
     c = 0.6
@@ -275,7 +275,7 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i += 500
+        i += 1000
 
 def test_bst():
     values = rnd.sample(range(1, 901), 900)
