@@ -23,12 +23,6 @@ def insert(node, root):
     return root
 
 
-def size(root):
-    if root is None:
-        return 0
-    else:
-        return 1 + size(root.left) + size(root.right)
-
 def is_balanced(root, c):
     if root is None:
         return None, 0
