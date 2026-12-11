@@ -1,5 +1,7 @@
 import time
 import random as rnd
+import sys
+sys.setrecursionlimit(10000)
 
 class Node:
     def __init__(self, data):
@@ -7,16 +9,29 @@ class Node:
        self.left = None
        self.right = None
 
-def insert(node, root):
+def insert(node, root, c):
     if root is None:
         return node
 
     if node.data == root.data:
         return root
     elif node.data < root.data:
-        root.left = insert(node, root.left)
+        root.left = insert(node, root.left, c)
     else:
-        root.right = insert(node, root.right)
+        root.right = insert(node, root.right, c)
+
+    return is_balanced(root, c)
+
+def bst(node, root):
+    if root is None:
+        return node
+
+    if node.data == root.data:
+        return root
+    elif node.data < root.data:
+        root.left = bst(node, root.left)
+    else:
+        root.right = bst(node, root.right)
 
     return root
 
@@ -98,8 +113,7 @@ def main(values, c):
         #     break
 
         node = Node(int(_))
-        root = insert(node, root)
-        root = is_balanced(root, c)
+        root = insert(node, root, c)
     # print_tree(root)
     return root
 
@@ -111,81 +125,82 @@ def main_bst(values):
         #     break
 
         node = Node(int(_))
-        root = insert(node, root)
+        root = bst(node, root)
     # print_tree(root)
     return root
     
 
 
 def test():
-    values = rnd.sample(range(1, 2561), 2560)
+    values = rnd.sample(range(1, 10001), 10000)
     
     print("Test with random values, increasing size and different c \n", "=" * 20)
-    i = 10
+    i = 100
     c = 0.9
-    while i <= 2560:
+    while i <= 10000:
         lst = values[:i]
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
-    i = 10
+    i = 100
     c = 0.75
-    while i <= 2560:
+    while i <= 10000:
         lst = values[:i]
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
-    i = 10
+
+    i = 100
     c = 0.6
-    while i <= 2560:
+    while i <= 10000:
         lst = values[:i]
         start = time.perf_counter()
         main(lst, c)            
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
     print("Test with sorted values, increasing size and different c \n", "=" * 20)
-    i = 10
+    i = 100
     c = 0.9
-    while i <= 2560:
+    while i <= 10000:
         lst = sorted(values[:i])
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
-    i = 10
+    i = 100
     c = 0.75
-    while i <= 2560:
+    while i <= 10000:
         lst = sorted(values[:i])
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
-    i = 10
+    i = 100
     c = 0.6
-    while i <= 2560:
+    while i <= 10000:
         lst = sorted(values[:i])
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
     print("Test with half-sorted values, increasing size and different c \n", "=" * 20)
-    i = 10
+    i = 100
     c = 0.9
-    while i <= 2560:
+    while i <= 10000:
         lst = values[:i]
         mid = len(lst)//2
         left_lst = lst[:mid]
@@ -196,11 +211,11 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
-    i = 10
+    i = 100
     c = 0.75
-    while i <= 2560:
+    while i <= 10000:
         lst = values[:i]
         mid = len(lst)//2
         left_lst = lst[:mid]
@@ -211,11 +226,11 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
-    i = 10
+    i = 100
     c = 0.6
-    while i <= 2560:
+    while i <= 10000:
         lst = values[:i]
         mid = len(lst)//2
         left_lst = lst[:mid]
@@ -226,68 +241,68 @@ def test():
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
     print("Test with reversed-sorted values, increasing size and different c \n", "=" * 20)
-    i = 10
+    i = 100
     c = 0.9
-    while i <= 2560:
+    while i <= 10000:
         lst = values[:i]
         lst.sort(reverse=True)
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
-    i = 10
+    i = 100
     c = 0.75
-    while i <= 2560:
+    while i <= 10000:
         lst = values[:i]
         lst.sort(reverse=True)
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
-    i = 10
+    i = 100
     c = 0.6
-    while i <= 2560:
+    while i <= 10000:
         lst = values[:i]
         lst.sort(reverse=True)
         start = time.perf_counter()
         main(lst, c)
         end = time.perf_counter()
         print(f"Time {i}, {c}: {end-start:.6f} s")
-        i *= 2
+        i += 500
 
 def test_bst():
     values = rnd.sample(range(1, 901), 900)
     
     print("Test with random values, increasing size \n", "=" * 20)
     i = 100
-    while i <= 900:
+    while i <= 10000:
         lst = values[:i]
         start = time.perf_counter()
         main_bst(lst)
         end = time.perf_counter()
         print(f"Time {i}: {end-start:.6f} s")
-        i += 100
+        i += 500
 
     print("Test with sorted values, increasing size \n", "=" * 20)
     i = 100
-    while i <= 900:
+    while i <= 10000:
         lst = sorted(values[:i])
         start = time.perf_counter()
         main_bst(lst)
         end = time.perf_counter()
         print(f"Time {i}: {end-start:.6f} s")
-        i += 100
+        i += 500
 
     print("Test with half-sorted values, increasing size \n", "=" * 20)
     i = 100
-    while i <= 900:
+    while i <= 10000:
         lst = values[:i]
         mid = len(lst)//2
         left_lst = lst[:mid]
@@ -298,18 +313,21 @@ def test_bst():
         main_bst(lst)
         end = time.perf_counter()
         print(f"Time {i}: {end-start:.6f} s")
-        i += 100
+        i += 500
 
     print("Test with reversed-sorted values, increasing size \n", "=" * 20)
     i = 100
-    while i <= 900:
+    while i <= 10000:
         lst = values[:i]
         lst.sort(reverse=True)
         start = time.perf_counter()
         main_bst(lst)
         end = time.perf_counter()
         print(f"Time {i}: {end-start:.6f} s")
-        i += 100
+        i += 500
 
-test_bst()
-test()
+i=0
+while i<5:
+    test_bst()
+    test()
+    i += 1
