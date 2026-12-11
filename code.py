@@ -9,29 +9,16 @@ class Node:
        self.left = None
        self.right = None
 
-def insert(node, root, c):
+def insert(node, root):
     if root is None:
         return node
 
     if node.data == root.data:
         return root
     elif node.data < root.data:
-        root.left = insert(node, root.left, c)
+        root.left = insert(node, root.left)
     else:
-        root.right = insert(node, root.right, c)
-
-    return is_balanced(root, c)
-
-def bst(node, root):
-    if root is None:
-        return node
-
-    if node.data == root.data:
-        return root
-    elif node.data < root.data:
-        root.left = bst(node, root.left)
-    else:
-        root.right = bst(node, root.right)
+        root.right = insert(node, root.right)
 
     return root
 
@@ -44,22 +31,20 @@ def size(root):
 
 def is_balanced(root, c):
     if root is None:
-        return None
+        return None, 0
 
-    root.left = is_balanced(root.left, c)
-    root.right = is_balanced(root.right, c)
+    root.left, left_size = is_balanced(root.left, c)
+    root.right, right_size = is_balanced(root.right, c)
 
-    left_size = size(root.left)
-    right_size = size(root.right)
     total_size = left_size + right_size + 1
 
     res_left = left_size / total_size
     res_right = right_size / total_size
 
     if res_left > c or res_right > c:
-        return make_balanced(root)
+        root = make_balanced(root)
     
-    return root
+    return root, total_size
 #Recursive return so we go through the whole tree and all nodes
 
 def make_balanced(root):
@@ -113,7 +98,8 @@ def main(values, c):
         #     break
 
         node = Node(int(_))
-        root = insert(node, root, c)
+        root = insert(node, root)
+        root, _ = is_balanced(root, c)
     # print_tree(root)
     return root
 
@@ -125,7 +111,7 @@ def main_bst(values):
         #     break
 
         node = Node(int(_))
-        root = bst(node, root)
+        root = insert(node, root)
     # print_tree(root)
     return root
     
