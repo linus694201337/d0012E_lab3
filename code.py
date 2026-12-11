@@ -264,7 +264,7 @@ def test():
         i += 1000
 
 def test_bst():
-    values = rnd.sample(range(1, 901), 900)
+    values = rnd.sample(range(1, 10001), 10000)
     
     print("Test with random values, increasing size \n", "=" * 20)
     i = 100
